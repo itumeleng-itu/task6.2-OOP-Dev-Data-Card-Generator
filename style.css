@@ -1,0 +1,129 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+    background-color: #ffffff;
+    color: #333;
+    line-height: 1.6;
+    header {
+        background-color: #3d3e3f;
+        color: white;
+        text-align: center;
+        padding: 2rem 0;
+        margin-bottom: 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+    #Container {
+        display: grid;
+        grid-template-columns: repeat(3,auto);
+        gap: 2rem;
+        padding: 0 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+        .dev-card {
+            background: #3d3e3f;;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            }
+        .dev-card.active {
+            border: 3px solid #2ecc71;
+        }
+        .dev-card.inactive {
+            border: 3px solid #f50606;
+        }
+        .card-header {
+            position: relative;
+        }
+        .card-header img {
+            width: 75%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .status-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: larger;
+            font-weight: bold;
+        }
+        .status-badge.active {
+            background-color: #2ecc71;
+            color: white;
+        }
+        .status-badge.inactive {
+            background-color: #fe0606;
+            color: white;
+        }
+        .card-body {
+            padding: 30px;
+        }
+        .dev-name {
+            font-size: larger;
+            margin-bottom: 0.5rem;
+            color: #fefeff;
+        }
+        .dev-experience {
+            color: #ffffff;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .skills-section {
+            margin: 16px 0;
+        }
+        .skills-title {
+            font-size: larger;
+            margin-bottom: 0.5rem;
+            color: #e0e2e5;
+        }
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .skill-tag {
+            background-color: #e0f7fa;
+            color: #00838f;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        .dev-bio {
+            margin-bottom: 1.5rem;
+            color: #edf1f4;
+            text-align: left;
+            font-weight: bold;
+        }
+        .contact-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color:white;
+        }
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+    }
+}
+
+
+
+@media (max-width: 768px) {
+  #devCardsContainer {
+    grid-template-columns: 1fr;
+  }
+}
