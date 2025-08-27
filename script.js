@@ -1,6 +1,6 @@
-class DevCardManager {
+class DevCardManager {  //classname 
   constructor() {
-    this.developers = [];
+    this.developers = [];   //array to store developers from 
     this.container = document.getElementById('Container');
   }
 
