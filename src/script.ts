@@ -1,6 +1,21 @@
-class DevCardManager {  //classname 
+interface Developer {
+  username: string;
+  isActive: boolean;
+  pictureUrl: string;
+  yearsExperience: number;
+  skills: string[];
+  bio: string;
+  email: string;
+  phone: string;
+}
+
+class DevCardManager {
+  developers: Developer[];
+  container: HTMLElement | null;
+
+  //classname 
   constructor() {
-    this.developers = [];   //array to store developers from 
+    this.developers = [];
     this.container = document.getElementById('Container');
   }
 
@@ -14,11 +29,13 @@ class DevCardManager {  //classname
       console.log('Developers data loaded successfully!');  //debugging
     } catch (error) {
       console.error('Error loading developers data:', error); //debugging
-      this.container.innerHTML = '<p class="error">Error loading developer data. Please try again later.</p>'; //show message in main div
+      if (this.container) {
+        this.container.innerHTML = '<p class="error">Error loading developer data. Please try again later.</p>';
+      }
     }
   }
 
-  createDevCard(developer) {
+  createDevCard(developer: Developer) {
     const card = document.createElement('div');
     card.className = `dev-card ${developer.isActive ? 'active' : 'inactive'}`;
     
@@ -60,14 +77,15 @@ class DevCardManager {  //classname
   }
 
   displayAllCards() {
+    if (!this.container) return;
     if (this.developers.length === 0) {
       this.container.innerHTML = '<p>No developers to display.</p>';
       return;
     }
 
     this.container.innerHTML = '';
-    this.developers.forEach(dev => {
-      this.container.appendChild(this.createDevCard(dev));
+    this.developers.forEach((dev: Developer) => {
+      this.container!.appendChild(this.createDevCard(dev));
     });
   }
 
@@ -78,3 +96,4 @@ class DevCardManager {  //classname
 }
 const manager = new DevCardManager();
 manager.initialize();
+

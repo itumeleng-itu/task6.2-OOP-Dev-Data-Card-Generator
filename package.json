@@ -1,0 +1,12 @@
+{
+  "name": "task6.2",
+  "version": "1.0.0",
+  "description": "This is a simple project that shows developer profiles as cards on a webpage.",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
